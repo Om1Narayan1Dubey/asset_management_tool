@@ -1,0 +1,75 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class FirestoreService {
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+
+  Future<void> addParentCategory({
+    required String name,
+    required String code,
+    required String description,
+  }) async {
+    try {
+      await _db.collection('parent_categories').add({
+        'name': name,
+        'code': code,
+        'description': description,
+        'status': 'Active',
+        'createdBy': 'Admin',
+        'createDate': FieldValue.serverTimestamp(),
+      });
+      print("Parent category added successfully!");
+    } catch (e) {
+      print("Error adding parent category: $e");
+    }
+  }
+
+  Future<void> deleteParentCategory(String docId) async {
+    try {
+      await _db.collection('parent_categories').doc(docId).delete();
+      print("Parent category deleted successfully!");
+    } catch (e) {
+      print("Error deleting parent category: $e");
+    }
+  }
+
+  Future<void> addSubCategory({
+    required String name,
+    required String code,
+    required String description,
+    required String status,
+    required String parentCategoryId,
+  }) async {
+    try {
+      await _db.collection('sub_categories').add({
+        'name': name,
+        'code': code,
+        'description': description,
+        'status': status,
+        'parentCategoryId': parentCategoryId,
+        'createdBy': 'Admin',
+        'createDate': FieldValue.serverTimestamp(),
+      });
+      print("Sub category added successfully!");
+    } catch (e) {
+      print("Error adding sub category: $e");
+    }
+  }
+
+  Future<void> deleteSubCategory(String docId) async {
+    try {
+      await _db.collection('sub_categories').doc(docId).delete();
+      print("Sub category deleted successfully!");
+    } catch (e) {
+      print("Error deleting sub category: $e");
+    }
+  }
+
+  Future<int> countSubCategories(String parentId) async {
+    final snap = await _db
+        .collection('sub_categories')
+        .where('parentCategoryId', isEqualTo: parentId)
+        .count()
+        .get();
+    return snap.count ?? 0;
+  }
+}

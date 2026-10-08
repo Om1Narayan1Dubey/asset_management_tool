@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import '../services/firestore_service.dart';
+
+class AddParentCategoryForm extends StatefulWidget {
+  const AddParentCategoryForm({super.key});
+
+  @override
+  State<AddParentCategoryForm> createState() => _AddParentCategoryFormState();
+}
+
+class _AddParentCategoryFormState extends State<AddParentCategoryForm> {
+  final _nameController = TextEditingController();
+  final _codeController = TextEditingController();
+  final _descController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _codeController.dispose();
+    _descController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            'Add New Category',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _nameController,
+            decoration: const InputDecoration(
+              labelText: 'Category Name (e.g., Furniture)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _codeController,
+            decoration: const InputDecoration(
+              labelText: 'Code (e.g., FURN)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _descController,
+            decoration: const InputDecoration(
+              labelText: 'Description',
+              border: OutlineInputBorder(),
+            ),
+            maxLines: 2,
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blueAccent,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
+                if (_nameController.text.trim().isEmpty) return;
+
+                await FirestoreService().addParentCategory(
+                  name: _nameController.text.trim(),
+                  code: _codeController.text.trim(),
+                  description: _descController.text.trim(),
+                );
+                if (context.mounted) Navigator.pop(context);
+              },
+              child: const Text('Save Category'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

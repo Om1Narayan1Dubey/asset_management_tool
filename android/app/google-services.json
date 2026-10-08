@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "381174779355",
+    "project_id": "asset-management-cfbea",
+    "storage_bucket": "asset-management-cfbea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:381174779355:android:881a87ae23c27800a32bfe",
+        "android_client_info": {
+          "package_name": "com.example.asset_management"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf4olnpvm6XZkB-OrdiIxyPpxPTIyq-p8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
