@@ -1,5 +1,4 @@
 import '../services/auth_service.dart';
-import 'parent_category_screen.dart';
 import 'package:flutter/material.dart';
 import '../widgets/decorative_shape.dart';
 
@@ -124,30 +123,14 @@ class _LoginScreenState extends State<LoginScreen> {
                               final email = _emailController.text.trim();
                               final password = _passwordController.text.trim();
 
-                              final user = await AuthService().signInWithEmail(
-                                email,
-                                password,
-                              );
+                              final user = await AuthService().signInWithEmail(email, password);
 
-                              if (user != null) {
-                                if (context.mounted) {
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => const ParentCategoryScreen(),
-                                    ),
-                                  );
-                                }
-                              } else {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'Login failed. Check your credentials.',
-                                      ),
-                                    ),
-                                  );
-                                }
+                              if (user == null && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Login failed. Check your credentials.'),
+                                  ),
+                                );
                               }
                             },
                             child: const Text(

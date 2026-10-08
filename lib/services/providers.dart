@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 final parentCategoriesStreamProvider = StreamProvider<QuerySnapshot>((ref) {
   return FirebaseFirestore.instance
@@ -25,4 +26,16 @@ final subCategoryCountProvider = StreamProvider.family<int, String>((
       .where('parentCategoryId', isEqualTo: parentId)
       .snapshots()
       .map((snapshot) => snapshot.docs.length);
+});
+
+
+
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
+  return FirebaseAuth.instance;
+});
+
+
+
+final authStateProvider = StreamProvider<User?>((ref) {
+  return ref.watch(firebaseAuthProvider).authStateChanges();
 });
