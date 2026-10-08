@@ -10,12 +10,12 @@ final parentCategoriesStreamProvider = StreamProvider<QuerySnapshot>((ref) {
 });
 
 final subCategoriesStreamProvider =
-StreamProvider.family<QuerySnapshot, String>((ref, parentId) {
-  return FirebaseFirestore.instance
-      .collection('sub_categories')
-      .where('parentCategoryId', isEqualTo: parentId)
-      .snapshots();
-});
+    StreamProvider.family<QuerySnapshot, String>((ref, parentId) {
+      return FirebaseFirestore.instance
+          .collection('sub_categories')
+          .where('parentCategoryId', isEqualTo: parentId)
+          .snapshots();
+    });
 
 final subCategoryCountProvider = StreamProvider.family<int, String>((
   ref,
@@ -28,14 +28,17 @@ final subCategoryCountProvider = StreamProvider.family<int, String>((
       .map((snapshot) => snapshot.docs.length);
 });
 
-
-
 final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
   return FirebaseAuth.instance;
 });
 
-
-
 final authStateProvider = StreamProvider<User?>((ref) {
   return ref.watch(firebaseAuthProvider).authStateChanges();
+});
+
+final allSubCategoriesCountProvider = StreamProvider<int>((ref) {
+  return FirebaseFirestore.instance
+      .collection('sub_categories')
+      .snapshots()
+      .map((snapshot) => snapshot.docs.length);
 });
