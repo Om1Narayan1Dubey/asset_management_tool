@@ -113,4 +113,80 @@ class FirestoreService {
       print("Error updating sub category: $e");
     }
   }
+
+  Future<void> addLocation({
+    required String name,
+    required String code,
+    required String building,
+    required String floor,
+    required String room,
+    required String address,
+    required String contactPerson,
+    required String status,
+  }) async {
+    try {
+      await _db.collection('locations').add({
+        'name': name,
+        'code': code,
+        'building': building,
+        'floor': floor,
+        'room': room,
+        'address': address,
+        'contactPerson': contactPerson,
+        'status': status,
+        'createdBy': 'Admin',
+        'createDate': FieldValue.serverTimestamp(),
+      });
+      print("Location added successfully!");
+    } catch (e) {
+      print("Error adding location: $e");
+    }
+  }
+
+  Future<void> updateLocation({
+    required String docId,
+    required String name,
+    required String code,
+    required String building,
+    required String floor,
+    required String room,
+    required String address,
+    required String contactPerson,
+    required String status,
+    String buildingId = '',
+  }) async {
+    try {
+      await _db.collection('locations').doc(docId).update({
+        'name': name,
+        'code': code,
+        'building': building,
+        'floor': floor,
+        'room': room,
+        'address': address,
+        'contactPerson': contactPerson,
+        'status': status,
+      });
+      print("Location updated successfully!");
+    } catch (e) {
+      print("Error updating location: $e");
+    }
+  }
+
+  Future<void> deleteLocation(String docId) async {
+    try {
+      await _db.collection('locations').doc(docId).delete();
+      print("Location deleted successfully!");
+    } catch (e) {
+      print("Error deleting location: $e");
+    }
+  }
+  
+  Future<bool> locationCodeExists(String code, {String? excludeDocId}) async {
+    final snap = await _db
+        .collection('locations')
+        .where('code', isEqualTo: code)
+        .get();
+    return snap.docs.any((d) => d.id != excludeDocId);
+  }
+  
 }

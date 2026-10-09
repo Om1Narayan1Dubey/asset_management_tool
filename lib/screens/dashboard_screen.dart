@@ -5,6 +5,7 @@ import '../widgets/app_drawer.dart';
 import '../widgets/decorative_background.dart';
 import 'parent_category_screen.dart';
 import 'all_sub_categories_screen.dart';
+import 'location_master_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -14,6 +15,7 @@ class DashboardScreen extends ConsumerWidget {
     final parentCount =
         ref.watch(parentCategoriesStreamProvider).value?.docs.length ?? 0;
     final subCount = ref.watch(allSubCategoriesCountProvider).value ?? 0;
+    final locationCount = ref.watch(locationCountProvider).value ?? 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -73,6 +75,25 @@ class DashboardScreen extends ConsumerWidget {
                       },
                     ),
                   ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _StatCard(
+                      icon: Icons.location_on,
+                      label: 'Locations',
+                      value: locationCount,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const LocationMasterScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  const Expanded(child: SizedBox()),
                 ],
               ),
             ],

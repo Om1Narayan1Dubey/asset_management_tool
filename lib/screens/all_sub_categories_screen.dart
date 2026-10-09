@@ -117,6 +117,22 @@ class AllSubCategoriesScreen extends ConsumerWidget {
           ),
         ),
       ),
+
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.white,
+        child: const Icon(Icons.add, color: Color(0xFF1E3A8A)),
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+
+            builder: (context) => const AddCategoryForm(),
+          );
+        },
+      ),
     );
   }
 }

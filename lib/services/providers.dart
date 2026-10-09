@@ -46,3 +46,17 @@ final allSubCategoriesCountProvider = StreamProvider<int>((ref) {
 final allSubCategoriesStreamProvider = StreamProvider<QuerySnapshot>((ref) {
   return FirebaseFirestore.instance.collection('sub_categories').snapshots();
 });
+
+final locationsStreamProvider = StreamProvider<QuerySnapshot>((ref) {
+  return FirebaseFirestore.instance
+      .collection('locations')
+      .orderBy('createDate', descending: false)
+      .snapshots();
+});
+
+final locationCountProvider = StreamProvider<int>((ref) {
+  return FirebaseFirestore.instance
+      .collection('locations')
+      .snapshots()
+      .map((snapshot) => snapshot.docs.length);
+});

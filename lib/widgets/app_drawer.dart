@@ -4,6 +4,7 @@ import '../modules/parent_category_model.dart';
 import '../services/providers.dart';
 import '../screens/parent_category_screen.dart';
 import '../screens/sub_category_screen.dart';
+import '../screens/location_master_screen.dart';
 
 class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
@@ -78,6 +79,16 @@ class AppDrawer extends ConsumerWidget {
                         builder: (_) => const ParentCategoryScreen(),
                       ),
                     );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.location_on),
+                  title: const Text('Locations'),
+                  onTap: () {
+                    final nav = Navigator.of(context);
+                    nav.pop();
+                    nav.push(MaterialPageRoute(
+                        builder: (_) => const LocationMasterScreen()));
                   },
                 ),
                 const Divider(),
