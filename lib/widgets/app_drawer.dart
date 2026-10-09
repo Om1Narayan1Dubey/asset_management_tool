@@ -5,6 +5,7 @@ import '../services/providers.dart';
 import '../screens/parent_category_screen.dart';
 import '../screens/sub_category_screen.dart';
 import '../screens/location_master_screen.dart';
+import '../screens/department_screen.dart';
 
 class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
@@ -89,6 +90,16 @@ class AppDrawer extends ConsumerWidget {
                     nav.pop();
                     nav.push(MaterialPageRoute(
                         builder: (_) => const LocationMasterScreen()));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.business),
+                  title: const Text('Departments'),
+                  onTap: () {
+                    final nav = Navigator.of(context);
+                    nav.pop();
+                    nav.push(MaterialPageRoute(
+                        builder: (_) => const DepartmentScreen()));
                   },
                 ),
                 const Divider(),

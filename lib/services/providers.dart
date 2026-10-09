@@ -60,3 +60,17 @@ final locationCountProvider = StreamProvider<int>((ref) {
       .snapshots()
       .map((snapshot) => snapshot.docs.length);
 });
+
+final departmentsStreamProvider = StreamProvider<QuerySnapshot>((ref) {
+  return FirebaseFirestore.instance
+      .collection('departments')
+      .orderBy('createDate', descending: false)
+      .snapshots();
+});
+
+final departmentCountProvider = StreamProvider<int>((ref) {
+  return FirebaseFirestore.instance
+      .collection('departments')
+      .snapshots()
+      .map((snapshot) => snapshot.docs.length);
+});

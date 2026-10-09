@@ -6,6 +6,7 @@ import '../widgets/decorative_background.dart';
 import 'parent_category_screen.dart';
 import 'all_sub_categories_screen.dart';
 import 'location_master_screen.dart';
+import 'department_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -16,6 +17,7 @@ class DashboardScreen extends ConsumerWidget {
         ref.watch(parentCategoriesStreamProvider).value?.docs.length ?? 0;
     final subCount = ref.watch(allSubCategoriesCountProvider).value ?? 0;
     final locationCount = ref.watch(locationCountProvider).value ?? 0;
+    final departmentCount = ref.watch(departmentCountProvider).value ?? 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -89,6 +91,18 @@ class DashboardScreen extends ConsumerWidget {
                         context,
                         MaterialPageRoute(
                             builder: (_) => const LocationMasterScreen()),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: _StatCard(
+                      icon: Icons.business,
+                      label: 'Departments',
+                      value: departmentCount,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const DepartmentScreen()),
                       ),
                     ),
                   ),
