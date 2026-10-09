@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/providers.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/decorative_background.dart';
+import 'parent_category_screen.dart';
+import 'all_sub_categories_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -49,6 +51,12 @@ class DashboardScreen extends ConsumerWidget {
                       icon: Icons.folder,
                       label: 'Categories',
                       value: parentCount,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const ParentCategoryScreen()),
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -57,6 +65,12 @@ class DashboardScreen extends ConsumerWidget {
                       icon: Icons.category,
                       label: 'Sub Categories',
                       value: subCount,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const AllSubCategoriesScreen()),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -73,11 +87,13 @@ class _StatCard extends StatelessWidget {
   final IconData icon;
   final String label;
   final int value;
+  final VoidCallback? onTap;
 
   const _StatCard({
     required this.icon,
     required this.label,
     required this.value,
+    this.onTap,
   });
 
   @override
@@ -85,20 +101,27 @@ class _StatCard extends StatelessWidget {
     return Card(
       elevation: 4,
       color: Colors.white,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, size: 30, color: const Color(0xFF1E3A8A)),
-            const SizedBox(height: 12),
-            Text(
-              '$value',
-              style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-            ),
-            Text(label, style: TextStyle(color: Colors.grey[600])),
-          ],
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 30, color: const Color(0xFF1E3A8A)),
+              const SizedBox(height: 12),
+              Text(
+                '$value',
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(label, style: TextStyle(color: Colors.grey[600])),
+            ],
+          ),
         ),
       ),
     );

@@ -7,19 +7,40 @@ class FirestoreService {
     required String name,
     required String code,
     required String description,
+    required String status,
   }) async {
     try {
       await _db.collection('parent_categories').add({
         'name': name,
         'code': code,
         'description': description,
-        'status': 'Active',
+        'status': status,
         'createdBy': 'Admin',
         'createDate': FieldValue.serverTimestamp(),
       });
       print("Parent category added successfully!");
     } catch (e) {
       print("Error adding parent category: $e");
+    }
+  }
+
+  Future<void> updateParentCategory(
+    String docId,
+    String newName,
+    String newCode,
+    String newDescription,
+    String newStatus,
+  ) async {
+    try {
+      await _db.collection('parent_categories').doc(docId).update({
+        'name': newName,
+        'code': newCode,
+        'description': newDescription,
+        'status': newStatus,
+      });
+      print("Parent category updated successfully!");
+    } catch (e) {
+      print("Error updating parent category: $e");
     }
   }
 
@@ -71,5 +92,25 @@ class FirestoreService {
         .count()
         .get();
     return snap.count ?? 0;
+  }
+
+  Future<void> updateSubCategory({
+    required String docId,
+    required String name,
+    required String code,
+    required String description,
+    required String status,
+  }) async {
+    try {
+      await _db.collection('sub_categories').doc(docId).update({
+        'name': name,
+        'code': code,
+        'description': description,
+        'status': status,
+      });
+      print("Sub category updated successfully!");
+    } catch (e) {
+      print("Error updating sub category: $e");
+    }
   }
 }

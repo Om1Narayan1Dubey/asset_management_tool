@@ -53,9 +53,14 @@ class SubCategoryScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16.0),
           child: subsAsync.when(
             loading: () => const Center(
-                child: CircularProgressIndicator(color: Colors.white)),
+              child: CircularProgressIndicator(color: Colors.white),
+            ),
             error: (err, stack) => Center(
-                child: Text('Error: $err', style: const TextStyle(color: Colors.white))),
+              child: Text(
+                'Error: $err',
+                style: const TextStyle(color: Colors.white),
+              ),
+            ),
             data: (snapshot) {
               if (snapshot.docs.isEmpty) {
                 return Center(
@@ -80,14 +85,12 @@ class SubCategoryScreen extends ConsumerWidget {
                   return aDate.compareTo(bDate);
                 });
 
-              return GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 0.8,
-                ),
+              return ListView.separated(
+                padding: const EdgeInsets.only(bottom: 80),
                 itemCount: docs.length,
+
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final doc = docs[index];
                   final item = AssetCategory.fromFirestore(
@@ -95,9 +98,24 @@ class SubCategoryScreen extends ConsumerWidget {
                     doc.data() as Map<String, dynamic>,
                   );
 
-                  return GestureDetector(
-                    onLongPress: () => _confirmDelete(context, item),
-                    child: CategoryCard(category: item),
+                  return CategoryCard(
+                    category: item,
+                    onDelete: () => _confirmDelete(context, item),
+                    onEdit: () {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
+                        ),
+                        builder: (context) => AddCategoryForm(
+                          initialParentId: parent.id,
+                          categoryToEdit: item,
+                        ),
+                      );
+                    },
                   );
                 },
               );

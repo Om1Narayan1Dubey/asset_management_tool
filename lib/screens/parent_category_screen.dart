@@ -96,14 +96,12 @@ class ParentCategoryScreen extends ConsumerWidget {
                 );
               }
 
-              return GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 0.8,
-                ),
+              return ListView.separated(
+                padding: const EdgeInsets.only(bottom: 80),
                 itemCount: snapshot.docs.length,
+
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final doc = snapshot.docs[index];
                   final category = ParentCategory.fromFirestore(
@@ -132,6 +130,19 @@ class ParentCategoryScreen extends ConsumerWidget {
                           );
                         },
                         onDelete: () => _confirmDelete(context, category),
+                        onEdit: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(20),
+                              ),
+                            ),
+                            builder: (context) =>
+                                AddParentCategoryForm(categoryToEdit: category),
+                          );
+                        },
                       );
                     },
                   );

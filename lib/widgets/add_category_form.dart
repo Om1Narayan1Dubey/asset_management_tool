@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/firestore_service.dart';
 import '../services/providers.dart';
+import '../modules/category_model.dart';
 
 class AddCategoryForm extends ConsumerStatefulWidget {
   final String? initialParentId;
+  final AssetCategory? categoryToEdit;
 
-  const AddCategoryForm({super.key, this.initialParentId});
-
+  const AddCategoryForm({super.key, this.initialParentId, this.categoryToEdit});
   @override
   ConsumerState<AddCategoryForm> createState() => _AddCategoryFormState();
 }
@@ -18,14 +19,21 @@ class _AddCategoryFormState extends ConsumerState<AddCategoryForm> {
   final _descController = TextEditingController();
 
   String _selectedStatus = 'Active';
-  final List<String> _statusOptions = ['Active', 'Maintenance', 'Retired'];
-
+  final List<String> _statusOptions = ['Active', 'Inactive'];
   String? _selectedParentId;
 
   @override
   void initState() {
     super.initState();
     _selectedParentId = widget.initialParentId;
+
+    if (widget.categoryToEdit != null) {
+      _nameController.text = widget.categoryToEdit!.name;
+      _codeController.text = widget.categoryToEdit!.code;
+      _descController.text = widget.categoryToEdit!.description;
+      _selectedStatus = widget.categoryToEdit!.status;
+      _selectedParentId = widget.categoryToEdit!.parentCategoryId;
+    }
   }
 
   @override
@@ -131,24 +139,27 @@ class _AddCategoryFormState extends ConsumerState<AddCategoryForm> {
                 ),
                 onPressed: () async {
                   if (_selectedParentId == null ||
-                      _nameController.text.trim().isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Please choose a parent category and enter a name.',
-                        ),
-                      ),
-                    );
+                      _nameController.text.trim().isEmpty)
                     return;
+
+                  if (widget.categoryToEdit == null) {
+                    await FirestoreService().addSubCategory(
+                      name: _nameController.text.trim(),
+                      code: _codeController.text.trim(),
+                      description: _descController.text.trim(),
+                      status: _selectedStatus,
+                      parentCategoryId: _selectedParentId!,
+                    );
+                  } else {
+                    await FirestoreService().updateSubCategory(
+                      docId: widget.categoryToEdit!.id,
+                      name: _nameController.text.trim(),
+                      code: _codeController.text.trim(),
+                      description: _descController.text.trim(),
+                      status: _selectedStatus,
+                    );
                   }
 
-                  await FirestoreService().addSubCategory(
-                    name: _nameController.text.trim(),
-                    code: _codeController.text.trim(),
-                    description: _descController.text.trim(),
-                    status: _selectedStatus,
-                    parentCategoryId: _selectedParentId!,
-                  );
                   if (context.mounted) Navigator.pop(context);
                 },
                 child: const Text('Save Sub Category'),
