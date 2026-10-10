@@ -66,6 +66,10 @@ class BasicInfoTabState extends ConsumerState<BasicInfoTab>
       setState(() {
         _selectedImage = pickedFile;
       });
+    } else if (mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('No image selected')));
     }
   }
 
@@ -152,7 +156,8 @@ class BasicInfoTabState extends ConsumerState<BasicInfoTab>
     if (_assetIdController.text.isEmpty ||
         _nameController.text.isEmpty ||
         _selectedCategoryId == null ||
-        _selectedSubcategoryId == null) {
+        _selectedSubcategoryId == null
+        ) {
       return false;
     }
     return true;

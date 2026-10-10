@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -262,15 +263,21 @@ class FirestoreService {
   Future<String?> uploadAssetPhoto(XFile imageFile, String assetId) async {
     try {
       final storageRef = FirebaseStorage.instance.ref().child('asset_photos/$assetId.jpg');
+      final rawData = await imageFile.readAsBytes();
 
-      await storageRef.putData(await imageFile.readAsBytes());
+      
+      final metadata = SettableMetadata(contentType: 'image/jpeg');
 
-      return await storageRef.getDownloadURL();
-    } catch (e) {
-      if (kDebugMode) {
-        print("Error uploading photo: $e");
+      
+      final uploadTask = await storageRef.putData(rawData, metadata);
+
+      if (uploadTask.state == TaskState.success) {
+        return await uploadTask.ref.getDownloadURL();
+      } else {
+        throw Exception("Upload failed to complete. State: ${uploadTask.state}");
       }
-      return null;
+    } catch (e) {
+      throw Exception("Photo Upload Error: $e");
     }
   }
 
@@ -285,6 +292,20 @@ class FirestoreService {
     required String model,
     required String description,
     required String assetPhotoUrl,
+    required String vendor,
+    required String orderNumber,
+    required double purchaseCost,
+    DateTime? purchaseDate,
+    required String location,
+    required String department,
+    required String status,
+    required String statusRemarks,
+    required String assignedTo,
+    required String employeeId,
+    required String assignmentDepartment,
+    DateTime? assignmentDate,
+    DateTime? expectedReturnDate,
+    required String assignmentRemarks,
   }) async {
     try {
       await _db.collection('assets').add({
@@ -302,12 +323,28 @@ class FirestoreService {
         'barcodeUrl': assetTag,
         'createdBy': 'Admin',
         'createDate': FieldValue.serverTimestamp(),
+        'vendor': vendor,
+        'orderNumber': orderNumber,
+        'purchaseCost': purchaseCost,
+        'purchaseDate': purchaseDate != null ? Timestamp.fromDate(purchaseDate) : null,
+        'location': location,
+        'department': department,
+        'status': status,
+        'statusRemarks': statusRemarks,
+        'assignedTo': assignedTo,
+        'employeeId': employeeId,
+        'assignmentDepartment': assignmentDepartment,
+        'assignmentDate': assignmentDate != null ? Timestamp.fromDate(assignmentDate) : null,
+        'expectedReturnDate': expectedReturnDate != null ? Timestamp.fromDate(expectedReturnDate) : null,
+        'assignmentRemarks': assignmentRemarks,
       });
       if (kDebugMode) {
         print("Asset added successfully!");
       }
     } catch (e) {
-      throw Exception("Database Error: Check Firebase Security Rules. Details: $e");
+      throw Exception(
+        "Database Error: Check Firebase Security Rules. Details: $e",
+      );
     }
   }
 
@@ -323,6 +360,20 @@ class FirestoreService {
     required String model,
     required String description,
     required String assetPhotoUrl,
+    required String vendor,
+    required String orderNumber,
+    required double purchaseCost,
+    DateTime? purchaseDate,
+    required String location,
+    required String department,
+    required String status,
+    required String statusRemarks,
+    required String assignedTo,
+    required String employeeId,
+    required String assignmentDepartment,
+    DateTime? assignmentDate,
+    DateTime? expectedReturnDate,
+    required String assignmentRemarks,
   }) async {
     try {
       await _db.collection('assets').doc(docId).update({
@@ -336,11 +387,27 @@ class FirestoreService {
         'model': model,
         'description': description,
         'assetPhotoUrl': assetPhotoUrl,
+        'vendor': vendor,
+        'orderNumber': orderNumber,
+        'purchaseCost': purchaseCost,
+        'purchaseDate': purchaseDate != null ? Timestamp.fromDate(purchaseDate) : null,
+        'location': location,
+        'department': department,
+        'status': status,
+        'statusRemarks': statusRemarks,
+        'assignedTo': assignedTo,
+        'employeeId': employeeId,
+        'assignmentDepartment': assignmentDepartment,
+        'assignmentDate': assignmentDate != null ? Timestamp.fromDate(assignmentDate) : null,
+        'expectedReturnDate': expectedReturnDate != null ? Timestamp.fromDate(expectedReturnDate) : null,
+        'assignmentRemarks': assignmentRemarks,
+
       });
       print("Asset updated successfully!");
     } catch (e) {
-      throw Exception("Database Error: Check Firebase Security Rules. Details: $e");
+      throw Exception(
+        "Database Error: Check Firebase Security Rules. Details: $e",
+      );
     }
   }
-
 }
