@@ -20,7 +20,7 @@ class DashboardScreen extends ConsumerWidget {
     final locationCount = ref.watch(locationCountProvider).value ?? 0;
     final departmentCount = ref.watch(departmentCountProvider).value ?? 0;
 
-    final assetCount = 0;
+    final assetCount = ref.watch(assetsStreamProvider).value?.docs.length ?? 0;
 
     return Scaffold(
       appBar: AppBar(

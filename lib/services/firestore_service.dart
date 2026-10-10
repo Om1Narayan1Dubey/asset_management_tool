@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
+import 'package:image_picker/image_picker.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -258,19 +259,17 @@ class FirestoreService {
     return snap.docs.any((d) => d.id != excludeDocId);
   }
 
-  Future<String?> uploadAssetPhoto(File imageFile, String assetId) async {
+  Future<String?> uploadAssetPhoto(XFile imageFile, String assetId) async {
     try {
-      final storageRef = FirebaseStorage.instance.ref().child(
-        'asset_photos/$assetId.jpg',
-      );
+      final storageRef = FirebaseStorage.instance.ref().child('asset_photos/$assetId.jpg');
 
-      await storageRef.putFile(imageFile);
+      await storageRef.putData(await imageFile.readAsBytes());
 
-      final downloadUrl = await storageRef.getDownloadURL();
-
-      return downloadUrl;
+      return await storageRef.getDownloadURL();
     } catch (e) {
-      print("Error uploading photo: $e");
+      if (kDebugMode) {
+        print("Error uploading photo: $e");
+      }
       return null;
     }
   }
@@ -299,16 +298,49 @@ class FirestoreService {
         'model': model,
         'description': description,
         'assetPhotoUrl': assetPhotoUrl,
-
         'qrCodeUrl': assetTag,
         'barcodeUrl': assetTag,
-
         'createdBy': 'Admin',
         'createDate': FieldValue.serverTimestamp(),
       });
-      print("Asset added successfully!");
+      if (kDebugMode) {
+        print("Asset added successfully!");
+      }
     } catch (e) {
-      print("Error adding asset: $e");
+      throw Exception("Database Error: Check Firebase Security Rules. Details: $e");
     }
   }
+
+  Future<void> updateAsset({
+    required String docId,
+    required String assetId,
+    required String assetName,
+    required String assetCategory,
+    required String assetSubcategory,
+    required String assetTag,
+    required String assetSerialNumber,
+    required String brand,
+    required String model,
+    required String description,
+    required String assetPhotoUrl,
+  }) async {
+    try {
+      await _db.collection('assets').doc(docId).update({
+        'assetId': assetId,
+        'assetName': assetName,
+        'assetCategory': assetCategory,
+        'assetSubcategory': assetSubcategory,
+        'assetTag': assetTag,
+        'assetSerialNumber': assetSerialNumber,
+        'brand': brand,
+        'model': model,
+        'description': description,
+        'assetPhotoUrl': assetPhotoUrl,
+      });
+      print("Asset updated successfully!");
+    } catch (e) {
+      throw Exception("Database Error: Check Firebase Security Rules. Details: $e");
+    }
+  }
+
 }

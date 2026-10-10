@@ -74,3 +74,10 @@ final departmentCountProvider = StreamProvider<int>((ref) {
       .snapshots()
       .map((snapshot) => snapshot.docs.length);
 });
+
+final assetsStreamProvider = StreamProvider<QuerySnapshot>((ref) {
+  return FirebaseFirestore.instance
+      .collection('assets')
+      .orderBy('createDate', descending: true)
+      .snapshots();
+});
