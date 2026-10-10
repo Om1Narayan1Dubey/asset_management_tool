@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../modules/parent_category_model.dart';
 import '../services/providers.dart';
 import '../services/firestore_service.dart';
-import '../widgets/parent_category_card.dart';
-import '../widgets/add_parent_category_form.dart';
+import '../widgets/parent category/parent_category_card.dart';
+import '../widgets/parent category/add_parent_category_form.dart';
 import 'sub_category_screen.dart';
-import '../widgets/decorative_background.dart';
+import '../widgets/decoration/decorative_background.dart';
 
 class ParentCategoryScreen extends ConsumerWidget {
   const ParentCategoryScreen({super.key});

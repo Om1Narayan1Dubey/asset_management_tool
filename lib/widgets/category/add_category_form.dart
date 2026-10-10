@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../services/firestore_service.dart';
-import '../services/providers.dart';
-import '../modules/category_model.dart';
+import '../../services/firestore_service.dart';
+import '../../services/providers.dart';
+import '../../modules/category_model.dart';
 
 class AddCategoryForm extends ConsumerStatefulWidget {
   final String? initialParentId;

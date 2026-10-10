@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../modules/department_model.dart';
 import '../services/providers.dart';
 import '../services/firestore_service.dart';
-import '../widgets/department_card.dart';
-import '../widgets/add_department_form.dart';
-import '../widgets/decorative_background.dart';
+import '../widgets/department/department_card.dart';
+import '../widgets/department/add_department_form.dart';
+import '../widgets/decoration/decorative_background.dart';
 
 class DepartmentScreen extends ConsumerWidget {
   const DepartmentScreen({super.key});

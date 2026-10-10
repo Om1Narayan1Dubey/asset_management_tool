@@ -1,6 +1,6 @@
 import '../services/auth_service.dart';
 import 'package:flutter/material.dart';
-import '../widgets/decorative_shape.dart';
+import '../widgets/decoration/decorative_shape.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -123,12 +123,17 @@ class _LoginScreenState extends State<LoginScreen> {
                               final email = _emailController.text.trim();
                               final password = _passwordController.text.trim();
 
-                              final user = await AuthService().signInWithEmail(email, password);
+                              final user = await AuthService().signInWithEmail(
+                                email,
+                                password,
+                              );
 
                               if (user == null && context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('Login failed. Check your credentials.'),
+                                    content: Text(
+                                      'Login failed. Check your credentials.',
+                                    ),
                                   ),
                                 );
                               }

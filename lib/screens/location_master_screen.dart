@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../modules/location_model.dart';
 import '../services/providers.dart';
 import '../services/firestore_service.dart';
-import '../widgets/location_card.dart';
-import '../widgets/add_location_form.dart';
-import '../widgets/decorative_background.dart';
+import '../widgets/location/location_card.dart';
+import '../widgets/location/add_location_form.dart';
+import '../widgets/decoration/decorative_background.dart';
 
 class LocationMasterScreen extends ConsumerWidget {
   const LocationMasterScreen({super.key});

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/providers.dart';
 import '../widgets/app_drawer.dart';
-import '../widgets/decorative_background.dart';
+import '../widgets/decoration/decorative_background.dart';
 import 'parent_category_screen.dart';
 import 'all_sub_categories_screen.dart';
 import 'location_master_screen.dart';
 import 'department_screen.dart';
+import '../screens/asset_manager_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -19,6 +20,8 @@ class DashboardScreen extends ConsumerWidget {
     final locationCount = ref.watch(locationCountProvider).value ?? 0;
     final departmentCount = ref.watch(departmentCountProvider).value ?? 0;
 
+    final assetCount = 0;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dashboard'),
@@ -26,7 +29,6 @@ class DashboardScreen extends ConsumerWidget {
         backgroundColor: const Color(0xFF1E3A8A),
         foregroundColor: Colors.white,
       ),
-
       drawer: const AppDrawer(),
       body: DecorativeBackground(
         child: SingleChildScrollView(
@@ -48,6 +50,7 @@ class DashboardScreen extends ConsumerWidget {
                 style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
               const SizedBox(height: 24),
+
               Row(
                 children: [
                   Expanded(
@@ -55,12 +58,12 @@ class DashboardScreen extends ConsumerWidget {
                       icon: Icons.folder,
                       label: 'Categories',
                       value: parentCount,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const ParentCategoryScreen()),
-                        );
-                      },
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ParentCategoryScreen(),
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -69,17 +72,18 @@ class DashboardScreen extends ConsumerWidget {
                       icon: Icons.category,
                       label: 'Sub Categories',
                       value: subCount,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const AllSubCategoriesScreen()),
-                        );
-                      },
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AllSubCategoriesScreen(),
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
+
               Row(
                 children: [
                   Expanded(
@@ -90,10 +94,12 @@ class DashboardScreen extends ConsumerWidget {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (_) => const LocationMasterScreen()),
+                          builder: (_) => const LocationMasterScreen(),
+                        ),
                       ),
                     ),
                   ),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: _StatCard(
                       icon: Icons.business,
@@ -102,12 +108,30 @@ class DashboardScreen extends ConsumerWidget {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (_) => const DepartmentScreen()),
+                          builder: (_) => const DepartmentScreen(),
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  const Expanded(child: SizedBox()),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _StatCard(
+                      icon: Icons.inventory,
+                      label: 'Asset Manager',
+                      value: assetCount,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AssetManagerScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ],

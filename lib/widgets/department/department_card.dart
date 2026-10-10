@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../modules/department_model.dart';
+import '../../modules/department_model.dart';
 
 class DepartmentCard extends StatelessWidget {
   final Department department;

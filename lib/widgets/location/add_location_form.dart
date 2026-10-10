@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../modules/location_model.dart';
-import '../services/firestore_service.dart';
+import '../../modules/location_model.dart';
+import '../../services/firestore_service.dart';
 
 class AddLocationForm extends StatefulWidget {
   final AssetLocation? existing;

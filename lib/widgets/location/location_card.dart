@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../modules/location_model.dart';
+import '../../modules/location_model.dart';
 
 class LocationCard extends StatelessWidget {
   final AssetLocation location;

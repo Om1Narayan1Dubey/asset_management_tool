@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../modules/parent_category_model.dart';
+import '../../modules/parent_category_model.dart';
 
 class ParentCategoryCard extends StatelessWidget {
   final ParentCategory category;

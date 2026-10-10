@@ -6,6 +6,7 @@ import '../screens/parent_category_screen.dart';
 import '../screens/sub_category_screen.dart';
 import '../screens/location_master_screen.dart';
 import '../screens/department_screen.dart';
+import '../screens/asset_manager_screen.dart';
 
 class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
@@ -88,8 +89,11 @@ class AppDrawer extends ConsumerWidget {
                   onTap: () {
                     final nav = Navigator.of(context);
                     nav.pop();
-                    nav.push(MaterialPageRoute(
-                        builder: (_) => const LocationMasterScreen()));
+                    nav.push(
+                      MaterialPageRoute(
+                        builder: (_) => const LocationMasterScreen(),
+                      ),
+                    );
                   },
                 ),
                 ListTile(
@@ -98,8 +102,31 @@ class AppDrawer extends ConsumerWidget {
                   onTap: () {
                     final nav = Navigator.of(context);
                     nav.pop();
-                    nav.push(MaterialPageRoute(
-                        builder: (_) => const DepartmentScreen()));
+                    nav.push(
+                      MaterialPageRoute(
+                        builder: (_) => const DepartmentScreen(),
+                      ),
+                    );
+                  },
+                ),
+
+                ListTile(
+                  leading: const Icon(
+                    Icons.inventory,
+                    color: Colors.blueAccent,
+                  ),
+
+                  title: const Text('Asset Manager'),
+
+                  onTap: () {
+                    Navigator.pop(context);
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AssetManagerScreen(),
+                      ),
+                    );
                   },
                 ),
                 const Divider(),

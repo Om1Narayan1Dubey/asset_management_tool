@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../services/firestore_service.dart';
-import '../modules/parent_category_model.dart';
+import '../../services/firestore_service.dart';
+import '../../modules/parent_category_model.dart';
 
 class AddParentCategoryForm extends StatefulWidget {
   final ParentCategory? categoryToEdit;

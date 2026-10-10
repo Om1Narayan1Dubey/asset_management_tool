@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../modules/category_model.dart';
+import '../../modules/category_model.dart';
 
 class CategoryCard extends StatelessWidget {
   final AssetCategory category;

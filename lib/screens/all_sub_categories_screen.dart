@@ -4,9 +4,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../modules/category_model.dart';
 import '../services/providers.dart';
 import '../services/firestore_service.dart';
-import '../widgets/category_card.dart';
-import '../widgets/add_category_form.dart';
-import '../widgets/decorative_background.dart';
+import '../widgets/category/category_card.dart';
+import '../widgets/category/add_category_form.dart';
+import '../widgets/decoration/decorative_background.dart';
 
 class AllSubCategoriesScreen extends ConsumerWidget {
   const AllSubCategoriesScreen({super.key});
